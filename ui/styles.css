@@ -1,0 +1,25 @@
+:root {
+  --bg:#0b1020;
+  --panel:#131a2e;
+  --panel2:#1b2440;
+  --text:#e8ecf7;
+  --muted:#98a2b3;
+  --accent:#5aa9ff;
+  --border:#2f3b62;
+}
+* { box-sizing:border-box; font-family:Segoe UI, Arial, sans-serif; }
+body { margin:0; background:var(--bg); color:var(--text); }
+.shell { display:grid; grid-template-columns:260px 1fr; min-height:100vh; }
+.sidebar { padding:24px; background:var(--panel); border-right:1px solid var(--border); }
+.sidebar h1 { font-size:1.4rem; margin:0 0 20px; }
+.nav { display:block; width:100%; text-align:left; margin:8px 0; padding:12px 14px; background:transparent; color:var(--text); border:1px solid var(--border); border-radius:10px; cursor:pointer; }
+.nav.active, .nav:hover { background:var(--panel2); border-color:var(--accent); }
+.content { padding:28px; display:grid; grid-template-rows:auto 320px; gap:20px; }
+.view { display:none; background:var(--panel); padding:20px; border:1px solid var(--border); border-radius:14px; }
+.view.active { display:block; }
+form { display:grid; gap:12px; max-width:760px; }
+input, textarea, select, button { padding:12px; border-radius:10px; border:1px solid var(--border); background:#0d1428; color:var(--text); }
+button[type="submit"], #loadCloud { background:var(--accent); color:#08101e; font-weight:700; cursor:pointer; }
+.terminal { background:#050913; border:1px solid var(--border); border-radius:14px; overflow:hidden; }
+.terminal-header { padding:12px 16px; border-bottom:1px solid var(--border); color:var(--muted); }
+pre { margin:0; padding:16px; white-space:pre-wrap; overflow:auto; height:100%; }

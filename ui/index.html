@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>WinAdminPortal</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <h1>WinAdminPortal</h1>
+      <button data-view="onboard" class="nav active">Onboard</button>
+      <button data-view="offboard" class="nav">Offboard</button>
+      <button data-view="move" class="nav">Move Dept</button>
+      <button data-view="password" class="nav">Reset Password</button>
+      <button data-view="remote" class="nav">Remote Command</button>
+      <button data-view="restart" class="nav">Restart</button>
+      <button data-view="cloud" class="nav">Windows 365 / Azure</button>
+    </aside>
+    <main class="content">
+      <section id="onboard" class="view active">
+        <h2>Onboard user and computer</h2>
+        <form data-endpoint="api/onboard">
+          <input name="userSamAccountName" placeholder="samAccountName" required>
+          <input name="computerName" placeholder="Computer name">
+          <select name="departmentKey">
+            <option value="sales">Sales</option>
+            <option value="finance">Finance</option>
+            <option value="it">IT</option>
+          </select>
+          <button type="submit">Run onboarding</button>
+        </form>
+      </section>
+      <section id="offboard" class="view">
+        <h2>Offboard user and computer</h2>
+        <form data-endpoint="api/offboard">
+          <input name="userSamAccountName" placeholder="samAccountName" required>
+          <input name="computerName" placeholder="Computer name">
+          <button type="submit">Run offboarding</button>
+        </form>
+      </section>
+      <section id="move" class="view">
+        <h2>Move to department</h2>
+        <form data-endpoint="api/move">
+          <input name="userSamAccountName" placeholder="samAccountName" required>
+          <input name="computerName" placeholder="Computer name">
+          <select name="departmentKey">
+            <option value="sales">Sales</option>
+            <option value="finance">Finance</option>
+            <option value="it">IT</option>
+          </select>
+          <button type="submit">Move objects</button>
+        </form>
+      </section>
+      <section id="password" class="view">
+        <h2>Reset password</h2>
+        <form data-endpoint="api/reset-password">
+          <input name="userPrincipalName" placeholder="user@contoso.com" required>
+          <input name="newPassword" placeholder="New password" required>
+          <button type="submit">Reset password</button>
+        </form>
+      </section>
+      <section id="remote" class="view">
+        <h2>Run remote command</h2>
+        <form data-endpoint="api/remote-command">
+          <input name="targetComputer" placeholder="Computer name" required>
+          <input name="credentialUser" placeholder="DOMAIN\\admin (optional)">
+          <input name="credentialPassword" type="password" placeholder="Password (optional)">
+          <textarea name="command" rows="8" placeholder="Get-Process | Select-Object -First 10" required></textarea>
+          <button type="submit">Run command</button>
+        </form>
+      </section>
+      <section id="restart" class="view">
+        <h2>Restart computer</h2>
+        <form data-endpoint="api/restart">
+          <input name="targetComputer" placeholder="Computer name" required>
+          <textarea name="approvedApps" rows="5" placeholder="One full executable path per line&#10;C:\Program Files\Google\Chrome\Application\chrome.exe"></textarea>
+          <button type="submit">Restart and wait</button>
+        </form>
+      </section>
+      <section id="cloud" class="view">
+        <h2>Windows 365 / Azure summary</h2>
+        <button id="loadCloud">Load cloud summary</button>
+      </section>
+      <section class="terminal">
+        <div class="terminal-header">Output</div>
+        <pre id="output">Ready.</pre>
+      </section>
+    </main>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
